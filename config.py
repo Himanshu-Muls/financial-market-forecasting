@@ -65,4 +65,4 @@ TARGET_MAPE = 8.5              # target MAPE percentage
 # ── Dashboard ────────────────────────────────────────────────────────────────
 DASHBOARD_HOST = "0.0.0.0"
 DASHBOARD_PORT = 8050
-DASHBOARD_DEBUG = True
+DASHBOARD_DEBUG = False

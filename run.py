@@ -56,7 +56,7 @@ def main():
         run()
 
     if not run_all and "--dashboard" not in args:
-        print("\n✅ Done! Run `python run.py --dashboard` to launch the dashboard.")
+        print("\n[OK] Done! Run `python run.py --dashboard` to launch the dashboard.")
 
 
 if __name__ == "__main__":

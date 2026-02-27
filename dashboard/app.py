@@ -38,8 +38,13 @@ def create_app() -> Dash:
 def run():
     """Launch the dashboard server."""
     app = create_app()
-    print(f"\n🚀 Dashboard running at http://localhost:{DASHBOARD_PORT}")
-    app.run(host=DASHBOARD_HOST, port=DASHBOARD_PORT, debug=DASHBOARD_DEBUG)
+    print(f"\n[DASH] Dashboard running at http://localhost:{DASHBOARD_PORT}")
+    app.run(
+        host=DASHBOARD_HOST,
+        port=DASHBOARD_PORT,
+        debug=DASHBOARD_DEBUG,
+        threaded=True,
+    )
 
 
 if __name__ == "__main__":

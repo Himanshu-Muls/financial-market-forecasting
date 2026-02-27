@@ -46,7 +46,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 1.2rem 2rem;
-    background: linear-gradient(90deg, rgba(0,212,255,0.06) 0%, rgba(167,139,250,0.06) 100%);
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.06) 0%, rgba(167, 139, 250, 0.06) 100%);
     border-bottom: 1px solid var(--border-glass);
     backdrop-filter: blur(20px);
 }
@@ -206,11 +206,10 @@ body {
 }
 
 .chart-card {
-    background: var(--bg-card);
+    background: #111827;
     border: 1px solid var(--border-glass);
     border-radius: var(--radius);
     padding: 1rem 1.2rem;
-    backdrop-filter: blur(16px);
     box-shadow: var(--shadow-glow);
     margin-bottom: 0.6rem;
     transition: var(--transition);
@@ -219,6 +218,15 @@ body {
 .chart-card:hover {
     border-color: rgba(0, 212, 255, 0.15);
     box-shadow: 0 8px 40px rgba(0, 212, 255, 0.08);
+}
+
+/* Ensure Plotly plots have dark bg */
+.js-plotly-plot .plotly .main-svg {
+    background: #111827 !important;
+}
+
+.js-plotly-plot .plotly .svg-container {
+    background: #111827 !important;
 }
 
 .chart-title {
@@ -338,6 +346,7 @@ body {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -349,9 +358,17 @@ body {
     animation: fadeInUp 0.5s ease-out forwards;
 }
 
-.kpi-card:nth-child(2) { animation-delay: 0.1s; }
-.kpi-card:nth-child(3) { animation-delay: 0.2s; }
-.kpi-card:nth-child(4) { animation-delay: 0.3s; }
+.kpi-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.kpi-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.kpi-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
 
 .chart-card {
     animation-delay: 0.2s;

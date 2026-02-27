@@ -7,24 +7,42 @@ updates using Dash's callback mechanism.
 
 import pandas as pd
 import numpy as np
+import sqlite3
 import plotly.graph_objects as go
 import plotly.express as px
 from dash import Input, Output, State, callback_context
-from sqlalchemy import create_engine
 from datetime import datetime
+import time
 
-from config import SQLALCHEMY_URI, SECTORS
+from config import SQLITE_DB_PATH, SECTORS
+
+# ── In-memory data cache ─────────────────────────────────────────────────
+_DATA_CACHE = {"df": None, "timestamp": 0}
+_CACHE_TTL = 300  # seconds
 
 
 def _load_data():
-    """Load processed data from SQLite."""
+    """Load processed data from SQLite with in-memory caching."""
+    now = time.time()
+    if _DATA_CACHE["df"] is not None and (now - _DATA_CACHE["timestamp"]) < _CACHE_TTL:
+        return _DATA_CACHE["df"]
+
     try:
-        engine = create_engine(SQLALCHEMY_URI)
-        df = pd.read_sql("SELECT * FROM market_data", engine, parse_dates=["date"])
-        engine.dispose()
+        conn = sqlite3.connect(SQLITE_DB_PATH)
+        df = pd.read_sql("SELECT * FROM market_data", conn, parse_dates=["date"])
+        conn.close()
+        _DATA_CACHE["df"] = df
+        _DATA_CACHE["timestamp"] = now
+        print(f"[DATA] Loaded {len(df):,} records from database (cached for {_CACHE_TTL}s)")
         return df
-    except Exception:
+    except Exception as e:
+        print(f"[WARN] Data load error: {e}")
         return pd.DataFrame()
+
+
+# Pre-load data at startup so callbacks don't timeout
+print("[INIT] Pre-loading market data into memory...")
+_load_data()
 
 
 def _dark_layout(title=""):
@@ -259,7 +277,7 @@ def register_callbacks(app):
             fig.update_layout(**_dark_layout("No data"))
             return fig
 
-        if sectors:
+        if sectors and len(sectors) > 0:
             df = df[df["sector"].isin(sectors)]
         if start_date:
             df = df[df["date"] >= start_date]
@@ -315,9 +333,9 @@ def register_callbacks(app):
         base = (sector_stats["avg_return"] * 252 * 100).values
         bear = ((sector_stats["avg_return"] - 1.5 * sector_stats["std_return"]) * 252 * 100).values
 
-        fig.add_trace(go.Bar(name="🐂 Bull", x=sectors, y=bull, marker_color="#4ecdc4"))
-        fig.add_trace(go.Bar(name="📊 Base", x=sectors, y=base, marker_color="#f7dc6f"))
-        fig.add_trace(go.Bar(name="🐻 Bear", x=sectors, y=bear, marker_color="#e74c3c"))
+        fig.add_trace(go.Bar(name="Bull", x=sectors, y=bull, marker_color="#4ecdc4"))
+        fig.add_trace(go.Bar(name="Base", x=sectors, y=base, marker_color="#f7dc6f"))
+        fig.add_trace(go.Bar(name="Bear", x=sectors, y=bear, marker_color="#e74c3c"))
 
         fig.update_layout(**_dark_layout("Annual Return Scenarios by Sector (%)"))
         fig.update_layout(barmode="group", yaxis_title="Expected Return (%)")
@@ -370,8 +388,8 @@ def register_callbacks(app):
         sigma = returns.std()
         last_price = ticker_df["close"].iloc[-1]
 
-        # Quick Monte Carlo (100 sims, 60 days)
-        n_sims, n_days = 100, 60
+        # Quick Monte Carlo (30 sims, 30 days)
+        n_sims, n_days = 30, 30
         dt = 1 / 252
         for i in range(n_sims):
             prices = [last_price]
