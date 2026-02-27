@@ -9,7 +9,7 @@ Orchestrates the Extract → Transform → Load workflow:
 
 import os
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
 from config import RAW_DATA_DIR, SQLALCHEMY_URI
 from etl.transformers import (
@@ -89,7 +89,7 @@ def load(df: pd.DataFrame, table_name: str = "market_data") -> None:
 
     # Verify row count
     with engine.connect() as conn:
-        result = conn.execute(pd.io.sql.text(f"SELECT COUNT(*) FROM {table_name}"))
+        result = conn.execute(text(f"SELECT COUNT(*) FROM {table_name}"))
         count = result.scalar()
 
     print(f"   ✅ Loaded {count:,} records into '{table_name}' table")
