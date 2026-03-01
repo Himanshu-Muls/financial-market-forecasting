@@ -220,14 +220,7 @@ body {
     box-shadow: 0 8px 40px rgba(0, 212, 255, 0.08);
 }
 
-/* Ensure Plotly plots have dark bg */
-.js-plotly-plot .plotly .main-svg {
-    background: #111827 !important;
-}
-
-.js-plotly-plot .plotly .svg-container {
-    background: #111827 !important;
-}
+/* Plotly dark background handled via figure layout */
 
 .chart-title {
     color: var(--text-primary);
@@ -238,9 +231,7 @@ body {
     border-left: 3px solid var(--accent-cyan);
 }
 
-.chart-graph {
-    height: 340px;
-}
+
 
 /* ── Main Content ──────────────────────────────────────────── */
 .main-content {

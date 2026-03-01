@@ -49,11 +49,12 @@ def _dark_layout(title=""):
     """Return a consistent dark Plotly layout."""
     return dict(
         template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="#111827",
+        plot_bgcolor="#111827",
         font=dict(family="Inter, sans-serif", size=12, color="#e0e0e0"),
         title=dict(text=title, font=dict(size=14)),
         margin=dict(l=40, r=20, t=40, b=40),
+        height=300,
         legend=dict(
             bgcolor="rgba(0,0,0,0.3)",
             bordercolor="rgba(255,255,255,0.1)",
