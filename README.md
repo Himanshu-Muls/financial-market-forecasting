@@ -1,6 +1,6 @@
 # 📈 Financial Market Trend & Forecasting Dashboard
 
-Predictive analytics project leveraging **ARIMA** and **Prophet** time-series models to forecast market trends, with an interactive **Power BI-style** dashboard built on Flask + Plotly Dash.
+Predictive analytics project leveraging **ARIMA** and **Prophet** time-series models to forecast market trends, with an interactive **Power BI-style** dashboard built on Flask + Plotly Dash — powered by **real Yahoo Finance data**.
 
 ---
 
@@ -8,8 +8,8 @@ Predictive analytics project leveraging **ARIMA** and **Prophet** time-series mo
 
 ```
 ┌─────────────────────┐
-│  Synthetic Data Gen │  250K+ financial records (50 tickers, 2015–2025)
-│  (GBM simulation)   │
+│  Real Market Data    │  126K+ records (50 tickers, 2015–2025)
+│  (Yahoo Finance)     │  via yfinance API
 └────────┬────────────┘
          ▼
 ┌─────────────────────┐
@@ -23,7 +23,7 @@ Predictive analytics project leveraging **ARIMA** and **Prophet** time-series mo
 └────────┬────────────┘     └────────┬─────────────┘
          ▼                           ▼
 ┌─────────────────────────────────────────────────┐
-│           Model Evaluator (MAPE ~8.5%)           │
+│           Model Evaluator (MAPE comparison)      │
 └────────────────────┬────────────────────────────┘
                      ▼
 ┌─────────────────────────────────────────────────┐
@@ -42,10 +42,11 @@ Predictive analytics project leveraging **ARIMA** and **Prophet** time-series mo
 
 ## ✨ Key Features
 
-- **Automated ETL Pipeline** — Cleans and processes 250,000+ financial records with outlier detection, technical indicator engineering (RSI, Bollinger Bands, momentum), and SQLite storage.
+- **Real Market Data** — Downloads historical OHLCV data for 50 major US stocks from Yahoo Finance via `yfinance`, spanning 2015–2025.
+- **Automated ETL Pipeline** — Cleans and processes 126,000+ financial records with outlier detection, technical indicator engineering (RSI, Bollinger Bands, momentum), and SQLite storage.
 - **ARIMA Forecasting** — Auto-parameter selection via AIC grid search, walk-forward validation, stationarity testing (ADF).
 - **Prophet Forecasting** — Multiplicative seasonality, market event effects (COVID, rate hikes), quarterly/monthly seasonal components.
-- **Model Evaluation** — Side-by-side MAPE, RMSE, and MAE comparison achieving ~8.5% MAPE.
+- **Model Evaluation** — Side-by-side MAPE, RMSE, and MAE comparison across multiple tickers.
 - **Trend Analysis** — Sector decomposition, YoY/QoQ growth rates, performance ranking with Sharpe ratios.
 - **Scenario Analysis** — Bull/Base/Bear modeling, multi-factor sensitivity analysis, and Monte Carlo simulations.
 - **Interactive Dashboard** — Power BI-inspired dark theme with glassmorphism, 6 interactive chart panels, and real-time filtering.
@@ -73,7 +74,7 @@ python run.py
 
 ### 4. Or run individual steps
 ```bash
-python run.py --generate     # Generate synthetic data
+python run.py --fetch        # Fetch real data from Yahoo Finance
 python run.py --etl          # Run ETL pipeline
 python run.py --models       # Train forecasting models
 python run.py --dashboard    # Launch dashboard at http://localhost:8050
@@ -89,8 +90,8 @@ financial-market-forecasting/
 ├── run.py                       # Entry point (CLI)
 ├── requirements.txt             # Python dependencies
 ├── data/
-│   ├── generate_synthetic_data.py   # GBM-based data generator
-│   └── raw/                         # Raw CSV files (gitignored)
+│   ├── fetch_real_data.py       # Yahoo Finance data fetcher (yfinance)
+│   └── raw/                     # Raw CSV files (gitignored)
 ├── etl/
 │   ├── pipeline.py              # ETL orchestrator
 │   └── transformers.py          # Transformation functions
@@ -112,11 +113,24 @@ financial-market-forecasting/
 
 ---
 
+## 📊 Data Coverage
+
+| Metric | Value |
+|---|---|
+| **Tickers** | 50 major US stocks (AAPL, MSFT, GOOGL, AMZN, NVDA, TSLA, JPM, etc.) |
+| **Date Range** | 2015 – 2025 |
+| **Records** | 126,000+ real market records |
+| **Sectors** | 10 (Technology, Healthcare, Financials, Energy, etc.) |
+| **Source** | Yahoo Finance (via yfinance) |
+
+---
+
 ## 🧪 Technology Stack
 
 | Layer | Technology |
 |---|---|
 | Language | Python 3.10+ |
+| Data Source | Yahoo Finance (yfinance) |
 | ETL | pandas, SQLAlchemy, SQLite |
 | Forecasting | statsmodels (ARIMA), Prophet |
 | Analysis | scipy, numpy |
@@ -134,7 +148,7 @@ The dashboard includes:
 - **Sector Trends** — Stacked area chart by sector
 - **Scenario Analysis** — Bull/Base/Bear grouped bars
 - **Volume Heatmap** — Sector × Year trading volume
-- **Monte Carlo Projection** — 100-path price simulation
+- **Monte Carlo Projection** — 30-path price simulation
 
 ---
 

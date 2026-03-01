@@ -3,7 +3,7 @@ Financial Market Trend & Forecasting Dashboard — Entry Point.
 
 Usage:
     python run.py              Run the full pipeline + dashboard
-    python run.py --generate   Generate synthetic data only
+    python run.py --fetch      Fetch real market data from Yahoo Finance
     python run.py --etl        Run ETL pipeline only
     python run.py --models     Run forecasting models only
     python run.py --dashboard  Launch dashboard only
@@ -22,13 +22,13 @@ def main():
     # If no specific flag, run everything
     run_all = len(args) == 0
 
-    # 1. Generate synthetic data
-    if run_all or "--generate" in args:
-        from data.generate_synthetic_data import generate_data, save_raw_data
+    # 1. Fetch real market data
+    if run_all or "--fetch" in args or "--generate" in args:
+        from data.fetch_real_data import fetch_data, save_raw_data
         print("\n" + "=" * 60)
-        print("  STEP 1: DATA GENERATION")
+        print("  STEP 1: FETCH REAL MARKET DATA")
         print("=" * 60)
-        df = generate_data()
+        df = fetch_data()
         save_raw_data(df)
 
     # 2. Run ETL pipeline

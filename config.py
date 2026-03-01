@@ -19,10 +19,9 @@ for _dir in [RAW_DATA_DIR, PROCESSED_DATA_DIR, MODELS_DIR]:
 SQLITE_DB_PATH = os.path.join(PROCESSED_DATA_DIR, "market_data.db")
 SQLALCHEMY_URI = f"sqlite:///{SQLITE_DB_PATH}"
 
-# ── Data Generation ─────────────────────────────────────────────────────────
-NUM_RECORDS = 250_000
+# ── Data Fetching ───────────────────────────────────────────────────────────
 START_DATE = "2015-01-01"
-END_DATE = "2025-06-30"
+END_DATE = "2025-12-31"
 TICKERS = [
     "AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "TSLA", "JPM",
     "V", "JNJ", "WMT", "PG", "MA", "UNH", "HD", "DIS", "BAC", "XOM",
